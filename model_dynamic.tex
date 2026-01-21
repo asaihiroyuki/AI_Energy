@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+
+\title{AI Development, Energy Markets, and Macroeconomic Effects: \\
+A Dynamic General Equilibrium Analysis}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This paper develops a dynamic three-sector general equilibrium model to analyze the macroeconomic effects of AI development, with particular focus on energy markets and capital accumulation. 
+\section{Model}
+
+We develop a three-sector dynamic general equilibrium model with endogenous investment. The model features a nested CES production structure in the general sector that allows for separate treatment of capital-labor substitution and labor-AI substitution.
+
+\subsection{Representative Household}
+
+The representative household maximizes lifetime utility over consumption of general goods ($C_{General}$) and energy ($C_{Energy}$), and chooses investment ($I$) to accumulate capital. The household owns labor, capital, and the energy endowment:
+
+\begin{align}
+    \max_{\{I_t, C_{General,t}, C_{Energy,t}\}} \quad & \sum_{t=0}^{\infty} \beta^t U(C_{General,t}, C_{Energy,t}) \\
+    \text{s.t.} \quad & C_{General,t} + P_{Energy,t} C_{Energy,t} + I_t = w_t \bar{L} + r_t K_t + P_{Energy,t} \bar{E} \\
+    & K_{t+1} = I_t + (1-\delta_K) K_t
+\end{align}
+where the period utility is CES:
+\begin{equation}
+    U(C_G, C_E) = \left( C_G^{\frac{\sigma_{HH}-1}{\sigma_{HH}}} + C_E^{\frac{\sigma_{HH}-1}{\sigma_{HH}}} \right)^{\frac{\sigma_{HH}}{\sigma_{HH}-1}}
+\end{equation}
+Here $\beta$ is the discount factor, $\delta_K$ is the capital depreciation rate, and the \textbf{numeraire is the price of general goods} ($P_{General} = 1$). The wage $w$ is endogenous.
+
+\textbf{Key implication:} In steady state, the Euler equation implies:
+\begin{equation}
+    r = \rho + \delta_K
+\end{equation}
+where $\rho = 1/\beta - 1$ is the discount rate. The interest rate is \textit{pinned by preferences}, not by capital market clearing.
+
+\subsection{Production Sectors}
+
+\subsubsection{General Sector (Nested CES)}
+
+The general sector produces goods $y_{General}$ using capital ($K_G$), labor ($L$), and AI services ($x_{AI}$) with a \textbf{nested CES} production function:
+
+\textbf{Outer level:} Capital and the labor-AI composite ($H$) are combined with elasticity $\sigma_{outer}$:
+\begin{equation}
+    y_{General} = \phi_{General} \left[ \alpha \cdot K_G^{\frac{\sigma_{outer}-1}{\sigma_{outer}}} + (1-\alpha) \cdot H^{\frac{\sigma_{outer}-1}{\sigma_{outer}}} \right]^{\frac{\sigma_{outer}}{\sigma_{outer}-1}}
+\end{equation}
+where $\alpha \in (0,1)$ is the capital share parameter.
+
+\textbf{Inner level:} The labor-AI composite $H$ combines labor and AI services with elasticity $\sigma_{inner}$:
+\begin{equation}
+    H = \left[ L^{\frac{\sigma_{inner}-1}{\sigma_{inner}}} + x_{AI}^{\frac{\sigma_{inner}-1}{\sigma_{inner}}} \right]^{\frac{\sigma_{inner}}{\sigma_{inner}-1}}
+\end{equation}
+
+This nested structure has two key advantages:
+\begin{enumerate}
+    \item It allows capital-labor substitution ($\sigma_{outer} = 0.9 < 1$, complements) to differ from labor-AI substitution ($\sigma_{inner} = 2.05 > 1$, substitutes).
+    \item The capital share parameter $\alpha$ independently controls the labor share of income, decoupling it from the size of the AI sector.
+\end{enumerate}
+
+\subsubsection{AI Sector (Symmetric CES)}
+
+The AI sector produces AI services $y_{AI}$ using energy ($x_{Energy}$) and capital ($K_{AI}$) with a symmetric CES production function:
+\begin{equation}
+    y_{AI} = \phi_{AI} \left( x_{Energy}^{\frac{\sigma_{AI}-1}{\sigma_{AI}}} + K_{AI}^{\frac{\sigma_{AI}-1}{\sigma_{AI}}} \right)^{\frac{\sigma_{AI}}{\sigma_{AI}-1}}
+\end{equation}
+where $\phi_{AI}$ is the AI sector productivity, and $\sigma_{AI} < 1$ implies energy and capital are complements in AI production. The symmetric specification (equal weights on energy and capital) is a natural benchmark that reduces the number of free parameters.
+
+\subsubsection{Capital Allocation}
+
+Total capital is allocated between the two sectors:
+\begin{equation}
+    K = K_G + K_{AI}
+\end{equation}
+In equilibrium, capital earns the same return in both sectors.
+
+\subsection{Competitive Equilibrium}
+
+A \textbf{Competitive Equilibrium} is a set of prices $\{w_t, r_t, P_{General,t}, P_{AI,t}, P_{Energy,t}\}$ and allocations such that:
+
+\begin{enumerate}
+    \item \textbf{Household Optimization:} The household maximizes utility subject to the budget constraint and capital law of motion.
+
+    \item \textbf{Firm Profit Maximization:}
+    \begin{itemize}
+        \item General sector: $\displaystyle \max_{K_G, L, x_{AI}} \; P_{General} \cdot y_{General} - r \cdot K_G - w \cdot L - P_{AI} \cdot x_{AI}$
+        \item AI sector: $\displaystyle \max_{K_{AI}, x_E} \; P_{AI} \cdot y_{AI} - r \cdot K_{AI} - P_{Energy} \cdot x_{Energy}$
+    \end{itemize}
+
+    \item \textbf{Market Clearing:}
+    \begin{align}
+        C_{General} + I &= y_{General} & &(\text{Goods Market}) \\
+        x_{AI} &= y_{AI} & &(\text{AI Market}) \\
+        C_{Energy} + x_{Energy} &= \bar{E} & &(\text{Energy Market}) \\
+        K_G + K_{AI} &= K & &(\text{Capital Market})
+    \end{align}
+
+    \item \textbf{Law of Motion:} $K_{t+1} = I_t + (1-\delta_K)K_t$
+
+    \item \textbf{Numeraire:} $P_{General} = 1$
+\end{enumerate}
+
+\subsection{Steady State}
+
+In this paper, we focus on a steady state for simplicity. In steady state, we have $K_{t+1} = K_t = K$, which implies $I = \delta_K K$. We also have $r = \rho + \delta_K$ from the euler equation in the steady state.
+
+
+
+\section{Calibration}
+
+We calibrate the steady state of the model to the Japanese economy. Table~\ref{tab:parameters} summarizes all model parameters.
+
+\begin{table}[H]
+\centering
+\caption{Model Parameters}
+\label{tab:parameters}
+\begin{tabular}{llcll}
+\toprule
+Parameter & Description & Value & Method & Target/Source \\
+\midrule
+\multicolumn{5}{l}{\textit{Elasticity of Substitution}} \\
+$\sigma_{HH}$ & Household (General vs Energy) & 0.70 & Set & Japanese energy share data \\
+$\sigma_{outer}$ & General sector (Capital vs Labor-AI) & 0.90 & Set & Capital-labor complementarity \\
+$\sigma_{inner}$ & General sector (Labor vs AI) & 2.05 & Set & Adachi et al.\ (2022) \\
+$\sigma_{AI}$ & AI sector (Energy vs Capital) & 0.40 & Set & Hassler et al.\ (2021) \\
+\midrule
+\multicolumn{5}{l}{\textit{Dynamic Parameters}} \\
+$\beta$ & Discount factor & 0.96 & Set & Standard macro ($\rho = 4.17\%$) \\
+$\delta_K$ & Capital depreciation & 0.10 & Set & Standard macro \\
+\midrule
+\multicolumn{5}{l}{\textit{Implied Values}} \\
+$r$ & Steady state interest rate & 0.1417 & Implied & $r = \rho + \delta_K$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Normalized Parameters}} \\
+$\bar{L}$ & Labor endowment & 1.00 & Normalized & --- \\
+$\phi_{General}$ & General sector TFP & 1.00 & Normalized & --- \\
+\midrule
+\multicolumn{5}{l}{\textit{Calibrated Parameters (3 params $\to$ 3 targets)}} \\
+$\alpha$ & Capital share (outer CES) & ? & Calibrated & Labor share $= 55\%$ \\
+$\bar{E}$ & Energy supply & ? & Calibrated & Energy consumption share $= 5.5\%$ \\
+$\phi_{AI}$ & AI sector TFP (baseline) & ? & Calibrated & AI GDP share $= 0.224\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
